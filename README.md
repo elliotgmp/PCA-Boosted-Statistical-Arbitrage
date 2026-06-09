@@ -1,29 +1,29 @@
 # PCA-Boosted Statistical Arbitrage
 
-Ce projet implémente une stratégie d'arbitrage statistique (StatArb) *cross-sectional* sur un univers d'actions américaines. 
+This project implements a cross-sectional statistical arbitrage (StatArb) strategy on a universe of US equities. 
 
-L'approche repose sur la décomposition des rendements via l'Analyse en Composantes Principales (PCA) pour isoler le risque systématique, suivie d'une modélisation des résidus idiosyncratiques à l'aide d'arbres de décision boostés (LightGBM) pour capter les effets de retour à la moyenne (*mean-reversion*).
+The approach relies on return decomposition via Principal Component Analysis (PCA) to isolate systematic risk, followed by modeling the idiosyncratic residuals using gradient boosted decision trees (LightGBM) to capture mean-reversion effects.
 
-## Méthodologie
+## Methodology
 
-1. **Extraction de Facteurs (PCA) :** Décomposition des rendements quotidiens pour extraire les composants principaux représentant les facteurs de risque latents du marché.
-2. **Calcul des Résidus :** Régression des rendements de chaque action sur les facteurs extraits pour obtenir la part idiosyncratique.
-3. **Feature Engineering :** Création de signaux quantitatifs locaux (Z-score glissant, volatilité, momentum) basés sur l'historique des résidus.
-4. **Modélisation (LightGBM) :** Entraînement d'un modèle non-linéaire robuste pour prédire le rendement résiduel à $T+1$. Les données sont strictement séparées chronologiquement pour éviter tout *look-ahead bias*.
-5. **Backtest Vectorisé :** Simulation d'un portefeuille *Market-Neutral* (Long/Short) quotidien, ajusté des coûts de transaction (rotation du portefeuille).
+1. **Factor Extraction (PCA):** Decomposition of daily returns to extract principal components representing latent market risk factors.
+2. **Residual Calculation:** Regression of each stock's returns against the extracted factors to isolate the idiosyncratic component.
+3. **Feature Engineering:** Creation of local quantitative signals (rolling Z-score, volatility, momentum) based on the historical residuals.
+4. **Modeling (LightGBM):** Training a robust non-linear model to predict the residual return at T+1. Data is strictly split chronologically to prevent any look-ahead bias.
+5. **Vectorized Backtest:** Simulation of a daily Market-Neutral (Long/Short) portfolio, adjusted for transaction costs based on portfolio turnover.
 
-## Structure du Projet
+## Project Structure
 
-- `data_loader.py` : Pipeline d'acquisition et de nettoyage des données via `yfinance` (gestion des NaNs).
-- `features.py` : Logique d'extraction de la PCA et calcul des signaux techniques sur les résidus.
-- `model.py` : Séparation des sets (train/test) temporelle, paramétrage et entraînement du LightGBM.
-- `backtest.py` : Moteur de backtest vectorisé, implémentation des coûts de transaction, calcul de performance (Sharpe, Drawdown).
-- `main.py` : Script d'orchestration exécutant le pipeline end-to-end.
-- `requirements.txt` : Dépendances environnementales.
+- `data_loader.py`: Data acquisition and cleaning pipeline via `yfinance` (handling NaNs and forward-filling).
+- `features.py`: PCA extraction logic and computation of technical signals on the residuals.
+- `model.py`: Temporal train/test splitting, hyperparameter configuration, and LightGBM model training.
+- `backtest.py`: Vectorized backtesting engine, transaction cost implementation, and performance evaluation (Sharpe Ratio, Max Drawdown).
+- `main.py`: Orchestration script executing the end-to-end pipeline.
+- `requirements.txt`: Environment dependencies.
 
-## Utilisation
+## Usage
 
-Clonez le repository et installez les dépendances :
+Clone the repository and install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
